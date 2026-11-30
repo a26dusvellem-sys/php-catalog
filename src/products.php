@@ -38,6 +38,11 @@ function priceLabel($price) {
 
 }
 
+$category = "";
+
+if (isset($_GET["category"])) {
+    $category = $_GET["category"];
+}
 
 
 ?>
@@ -52,8 +57,27 @@ function priceLabel($price) {
 <body>
 
     <h1>Catàleg de productes</h1>
+    <nav>
+
+    <a href="products.php">
+        Tots els productes
+    </a>
+
+    <a href="products.php?category=Hardware">
+        Hardware
+    </a>
+
+    <a href="products.php?category=Perif%C3%A8rics">
+        Perifèrics
+    </a>
+
+</nav>
+
+<hr>
 
     <?php foreach ($products as $product): ?>
+        <?php if ($category === "" || $product["category"] === $category): ?>
+
 
         <article>
 
@@ -76,6 +100,8 @@ function priceLabel($price) {
         </article>
 
         <hr>
+
+        <?php endif; ?>
 
     <?php endforeach; ?>
 
